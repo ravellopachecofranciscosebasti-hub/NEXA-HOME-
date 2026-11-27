@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import { supabaseAdmin } from '@/lib/supabase/admin'
 import { decrypt, safeEqual } from '@/lib/crypto'
 import { UUID_RE } from '@/lib/validation'
+import { error } from 'console'
 
 type Result = { error?: string; notice?: string }
 
@@ -165,6 +166,7 @@ export async function applyAsAssistant(form: FormData): Promise<Result> {
     .single()
 
   if (insertErr || !created) {
+    console.error("Error Supabase:", insertErr)
     return { error: 'No pudimos registrar tu solicitud. Inténtalo de nuevo.' }
   }
 

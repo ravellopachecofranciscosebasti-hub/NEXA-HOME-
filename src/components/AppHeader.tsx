@@ -11,6 +11,9 @@ export default async function AppHeader() {
   const { data } = await supabase.auth.getClaims()
   const claims = data?.claims as Record<string, unknown> | undefined
   const userId = claims?.sub as string | undefined
+  const email = (claims?.email as string | undefined)?.toLowerCase()
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase()
+  const isSuperAdmin = Boolean(userId && email && adminEmail && email === adminEmail)
 
   const cookieStore = await cookies()
   const activeMode = (cookieStore.get('nexa_mode')?.value as AppMode | undefined) ?? 'client'
@@ -56,7 +59,20 @@ export default async function AppHeader() {
           </div>
 
           {userId ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
+              {isSuperAdmin && (
+                <Link
+                  href="/admin"
+                  className={`rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                    isAssistantMode
+                      ? 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-400/40 hover:bg-amber-500/30'
+                      : 'bg-amber-100 text-amber-900 ring-1 ring-amber-300 hover:bg-amber-200'
+                  }`}
+                >
+                  Admin
+                </Link>
+              )}
+
               <form action={switchMode.bind(null, isAssistantMode ? 'client' : 'assistant')}>
                 <button
                   type="submit"

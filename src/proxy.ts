@@ -84,9 +84,9 @@ const path = request.nextUrl.pathname
   if (area) {
     if (!claims?.sub) return redirectTo('/login')
     if (area !== 'assistant' && role && role !== area) return redirectTo(HOME[role])
-    if (area === 'admin' && claims?.aal !== 'aal2' && path !== '/admin/mfa') {
-      return redirectTo('/admin/mfa')
-    }
+   // if (area === 'admin' && claims?.aal !== 'aal2' && path !== '/admin/mfa') {
+//   return redirectTo('/admin/mfa')
+// }
   }
 
   response.headers.set('content-security-policy', csp)
